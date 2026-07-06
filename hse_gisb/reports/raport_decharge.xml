@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_gisb_handover_document">
+        <t t-call="web.html_container">
+            <t t-call="hse_gisb.internal_layout_sq">
+                <t t-foreach="docs" t-as="o">
+                    <div class="page" t-att-data-oe-model="o._name" t-att-data-oe-id="o.id" style="page-break-after: always; font-size: 16px;"> 
+                      
+                    <div class="row" style="font-size: 15px; margin-bottom: 10px;">
+                            <div class="col-8 text-left">
+                                <strong>N° : </strong> <span t-field="o.name"/> / <span t-field="o.department_id.name"/>
+                            </div>
+                            <div class="col-8 text-right">
+                                <strong>Mesra, le : </strong> <span t-field="o.date_doc" t-options='{"widget": "date"}'/>
+                            </div>
+                        </div>                                         
+                        <div class="row mt-3 mb-3">
+                            <div class="col-12 text-center">
+                                <h3 style="font-weight: bold; color: black; margin: 0; font-size:30px;">
+                                    CARTE NAFTAL
+                                </h3>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: 35px;">   
+                            <p style="font-size: 19px; line-height:2;">
+                                Je soussigné , <strong><span t-field="o.company_id.manager_name_fr"/></strong> , agissant en qualité de
+                                Gérant de la société <strong>SARL GROUPE INDUSTRIEL SIDI BENDEHIBA</strong>,
+                                atteste par la présente avoir remis la carte Naftal désignée ci-dessous à :
+                            </p>
+                        </div>
+                        
+                        <table class="table table-sm">
+                            <tr><td style="border:none;"><strong>Mr / Mme :</strong>  <span t-field="o.employee_id.name"/></td></tr>
+                            <tr><td style="border:none;"><strong>Fonction :</strong>  <span t-field="o.job_id.name"/></td></tr>
+                            <tr><td style="border:none;"><strong>Service / Département / Direction :</strong>  <span t-field="o.department_id.name"/></td></tr>
+                        </table>
+                          
+                        <table class="table table-md table-bordered">
+                            <thead>
+                                <tr>
+                                    <th class="text-center align-middle">Numéro de la carte</th>
+                                    <th class="text-center align-middle">Matricule du<br/>véhicule</th>
+                                    <th class="text-center align-middle">Matricule</th>
+                                    <th class="text-center align-middle">Carburant</th>
+                                    <th class="text-center align-middle">Plafond</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="font-size: 16px;"><span t-field="o.naftal_card_number"/></td>
+                                    <td style="font-size: 16px;"><span t-field="o.vehicle_id.name"/></td>
+                                    <td style="font-size: 16px;"><span t-field="o.license_plate"/></td>
+                                    <td style="font-size: 16px;"><span t-field="o.fuel_type"/></td>
+                                    <td style="font-size: 16px;"><span t-field="o.monthly_ceiling"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        
+                        <p style="text-decoration: underline; font-weight: bold;">
+                            Engagement du bénéficiaire :
+                        </p>
+                        <div>
+                            <p>Je soussigné(e) : <strong><span t-field="o.employee_id.name"/></strong> </p>
+                        </div>
+                        <div>
+                            <p>Déclare avoir reçu la carte NAFTAL mentionnée ci-dessus, pour un usage strictement professionnel, et m'engage à :</p>
+                        </div>
+
+                        <ol style="margin-left:25px; margin-right:10px; line-height:1.5; margin-top:20px;">
+                            <li>Utiliser cette carte uniquement pour les types de carburant autorisés et dans le cadre des d'épenses professionnelles prévues ;</li>
+                            <li>Après chaque remplissage, remplir et retourner immédiatement le bon de carburant au service Parc Auto ;</li>
+                            <li>Respecter les plafonds et règles de consommation établis par l’entreprise ;</li>
+                            <li>Ne pas utiliser la carte pour des d'épenses personnelles, ni la prêter à un tiers ;</li>
+                            <li>Signaler immédiatement toute perte, vol, ou anomalie d’utilisation ;</li>
+                            <li>Restituer la carte en cas de demande du service concerné ou lors d’un départ de l’entreprise.</li>
+                        </ol>
+                        
+                        <div>
+                            <table style="width:100%; text-align:center; border:none; margin-top:50px;">
+                                <thead>
+                                    <tr>
+                                        <th style="border:none; padding:8px; font-size:16px;"><strong><span t-field="o.employee_id.name"/></strong><br/>« Lu et approuvé »</th>
+                                        <th style="border:none; padding:8px; font-size:16px;"><strong><span t-field="o.manager_id.name"/></strong></th>
+                                        <th style="border:none; padding:8px; font-size:16px;">Gérant</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr style="height:100px;">
+                                        <td style="border:none;"><img t-if="o.sign_beneficiary" t-att-src="image_data_uri(o.sign_beneficiary)" style="max-height:80px;"/></td>
+                                        <td style="border:none;"><img t-if="o.sign_manager" t-att-src="image_data_uri(o.sign_manager)" style="max-height:80px;"/></td>
+                                        <td style="border:none;">
+                                            <img t-if="o.is_access and o.sign_si" t-att-src="image_data_uri(o.sign_si)" style="max-height:80px; margin-right:10px;"/>
+                                            <img t-if="o.sign_gerant" t-att-src="image_data_uri(o.sign_gerant)" style="max-height:80px;"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="border:none; text-align:center; padding-top:5px;">Date : ____ / ____ / ______</td>
+                                        <td style="border:none; text-align:center; padding-top:5px;">Date : ____ / ____ / ______</td>
+                                        <td style="border:none; text-align:center; padding-top:5px;">Date : ____ / ____ / ______</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+        
+    <record id="action_report_gisb_handover" model="ir.actions.report">
+        <field name="name">Décharge Carte NAFTAL</field>
+        <field name="model">gisb.handover</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">hse_gisb.report_gisb_handover_document</field>
+        <field name="report_file">hse_gisb.report_gisb_handover_document</field>
+        <field name="print_report_name">'Decharge_Naftal_%s' % (object.name)</field>
+        <field name="binding_model_id" ref="model_gisb_handover"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="hse_gisb.paperformat_carte_naftal"/>
+    </record>
+</odoo>

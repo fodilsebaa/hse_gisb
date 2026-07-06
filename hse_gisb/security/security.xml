@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="group_see_menu_hr_endowment" model="res.groups">
+      <field name="name">Peut gérer les demandes de dotations</field>
+    </record>
+    <record id="group_confirm_hr_endowment" model="res.groups">
+      <field name="name">accès confirmer Demandes de dotations</field>
+    </record>
+
+    <!-- Décharges & Restitutions : groupe Service Informatique (accès confidentiels) -->
+    <record id="group_handover_si" model="res.groups">
+      <field name="name">Décharges : Service Informatique (accès confidentiels)</field>
+      <field name="category_id" ref="base.module_category_human_resources"/>
+    </record>
+
+</odoo>

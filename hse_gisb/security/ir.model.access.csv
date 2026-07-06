@@ -1,0 +1,15 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_endowment_form,endowment form access,model_endowment_form,base.group_user,1,1,1,0
+access_endowment_form_admin,endowment form admin access,model_endowment_form,hr.group_hr_manager,1,1,1,1
+access_endowment_form_line,endowment form line access,model_endowment_form_line,base.group_user,1,1,1,1
+access_endowment_config,endowment config access,model_endowment_config,hr.group_hr_manager,1,1,1,1
+access_gisb_handover_user,gisb handover user,model_gisb_handover,base.group_user,1,1,1,0
+access_gisb_handover_manager,gisb handover manager,model_gisb_handover,hr.group_hr_manager,1,1,1,1
+access_gisb_handover_line_user,gisb handover line user,model_gisb_handover_line,base.group_user,1,1,1,1
+access_gisb_handover_checklist_user,gisb handover checklist user,model_gisb_handover_checklist,base.group_user,1,1,1,1
+access_gisb_handover_accessory_user,gisb handover accessory user,model_gisb_handover_accessory,base.group_user,1,1,1,1
+access_gisb_handover_category_manager,gisb handover category manager,model_gisb_category,hr.group_hr_manager,1,1,1,1
+access_gisb_handover_operation_manager,gisb handover operation manager,model_gisb_operation,hr.group_hr_manager,1,1,1,1
+access_gisb_item_type,gisb.item.type,model_gisb_item_type,base.group_user,1,1,1,1
+access_gisb_access_type,gisb.access.type,model_gisb_access,base.group_user,1,1,1,1
+access_gisb_return_reason,gisb.return.reason,model_gisb_return_reason,base.group_user,1,1,1,1

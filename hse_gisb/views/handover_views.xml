@@ -1,0 +1,367 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ============ TREE ============ -->
+    <record id="gisb_handover_tree" model="ir.ui.view">
+        <field name="name">gisb.handover.tree</field>
+        <field name="model">gisb.handover</field>
+        <field name="arch" type="xml">
+            <tree string="Décharges &amp; Restitutions"
+                  decoration-muted="state == 'cancel'"
+                  decoration-success="state == 'signed'"
+                  decoration-info="state == 'returned'">
+                <field name="name"/>
+                <field name="operation_id" />
+                <field name="category_id" />
+                <field name="employee_id"/>
+                <field name="department_id"/>
+                <field name="date_doc"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- ============ SEARCH ============ -->
+    <record id="gisb_handover_search" model="ir.ui.view">
+        <field name="name">gisb.handover.search</field>
+        <field name="model">gisb.handover</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="employee_id"/>
+                <field name="vehicle_id"/>
+                <filter name="f_remise" string="Décharges" domain="[('operation','=','remise')]"/>
+                <filter name="f_restit" string="Restitutions" domain="[('operation','=','restitution')]"/>
+                <filter name="f_auto" string="Autorisations" domain="[('operation','=','autorisation')]"/>
+                <separator/>
+                <filter name="f_active" string="En vigueur" domain="[('state','=','signed')]"/>
+                <filter name="f_draft" string="Brouillon" domain="[('state','=','draft')]"/>
+                <group expand="0" string="Regrouper par">
+                    <filter name="g_op" string="Opération" context="{'group_by':'operation_id'}"/>
+                    <filter name="g_cat" string="Catégorie" context="{'group_by':'category_id'}"/>
+                    <filter name="g_emp" string="Bénéficiaire" context="{'group_by':'employee_id'}"/>
+                    <filter name="g_state" string="État" context="{'group_by':'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ============ FORM ============ -->
+    <record id="gisb_handover_form" model="ir.ui.view">
+        <field name="name">gisb.handover.form</field>
+        <field name="model">gisb.handover</field>
+        <field name="arch" type="xml">
+            <form string="Décharge / Restitution">
+                <header>
+                    <button name="button_confirm" string="Confirmer" type="object"
+                            class="oe_highlight" states="draft"/>
+                    <button name="button_sign" string="Valider les signatures" type="object"
+                            class="oe_highlight" states="to_sign"/>
+                    <button name="action_create_restitution" string="Créer la restitution" type="object"
+                            attrs="{'invisible': ['|','|',('state','!=','signed'),('operation','!=','remise'),('category','in',('gps_access','digital_access'))]}"/>
+                    <button name="action_revoke_access" string="Révoquer l'accès" type="object"
+                            attrs="{'invisible': ['|',('state','!=','signed'),('is_access','=',False)]}"/>
+                    <button name="action_print" string="Imprimer" type="object"/>
+                    <button name="button_cancel" string="Annuler" type="object"
+                            attrs="{'invisible': [('state','in',('returned','cancel'))]}"/>
+                    <button name="button_draft" string="Remettre en brouillon" type="object"
+                            states="to_sign,cancel"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,to_sign,signed,returned"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_restitutions" type="object" class="oe_stat_button"
+                                icon="fa-refresh"
+                                attrs="{'invisible': [('restitution_count','=',0)]}">
+                            <field name="restitution_count" widget="statinfo" string="Restitutions"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <!-- après -->
+                            <field name="operation" invisible='1'/>
+                            <field name="category" invisible='1'/>
+                            <field name="operation_id" options="{'no_create': True}"/>
+                            <field name="category_id" options="{'no_create': True}"/>
+                            <field name="is_access" invisible="1"/>
+                            <field name="origin_handover_id"
+                                   attrs="{'invisible': [('operation','!=','restitution')], 'required': [('operation','=','restitution')]}"/>
+                        </group>
+                        <group>
+                            <field name="date_doc"/>
+                            <field name="place"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <group string="Bénéficiaire">
+                        <group>
+                            <field name="employee_id"/>
+                            <field name="job_id"/>
+                            <field name="department_id"/>
+                        </group>
+                        <group>
+                            <field name="manager_id"/>
+                            <field name="gerant_id"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <!-- Matériel informatique -->
+                        <page string="Matériel" attrs="{'invisible': [('category','!=','it_equipment')]}">
+                            <field name="line_ids"  attrs="{'readonly': [('operation','!=','remise')]}">
+                                <tree editable="bottom">
+                                    <!-- avant: <field name="item_type"/> -->
+                                    <field name="item_type_id" options="{'no_create': True, 'no_open': True}"/>
+                                    <field name="brand"/>
+                                    <field name="model"/>
+                                    <field name="serial"/>
+                                    <field name="accessory"/>
+                                    <field name="observation"/>
+                                </tree>
+                            </field>
+                        </page>
+
+                        <!-- Carte NAFTAL -->
+                        <page string="Carte NAFTAL" attrs="{'invisible': [('category','!=','naftal_card')]}">
+                            <group>
+                                <group>
+                                    <field name="naftal_card_number" attrs="{'required': [('category','=','naftal_card')]}"/>
+                                    <field name="vehicle_id"/>
+                                    <field name="license_plate"/>
+                                    <field name="fuel_type"/>
+                                </group>
+                                
+                                <group>
+                                    <!-- Affiche le label et la valeur monétaire; currency_id rendu invisible -->
+                                    <field name="monthly_ceiling"/>
+                                    <field name="currency_id" invisible="1"/>
+                                </group>
+                            </group>
+                        </page>
+
+                        <!-- Véhicule -->
+                        <page string="Véhicule" attrs="{'invisible': [('category','!=','vehicle')]}">
+                            <group>
+                                <group>
+                                    <field name="vehicle_id"/>
+                                    <field name="vehicle_model_id"/>
+                                    <field name="license_plate"/>
+                                </group>
+                                <group>
+                                    <field name="vin_sn"/>
+                                    <field name="vehicle_color"/>
+                                    <field name="odometer"/>
+                                </group>
+                            </group>
+                            <field name="accessory_ids">
+                                <tree string="Accessoires et documents" create="false" edit="false" delete="false">
+                                    <field name="name" readonly="True"/>
+                                    <field name="present"/>
+                                    <field name="observation"/>
+                                </tree>
+                            </field>
+                            <field name="checklist_ids">
+                                <tree string="État général" create="false" edit="false" delete="false">
+                                     <field name="point" readonly="True"/>
+                                    <field name="conform"/>
+                                    <field name="observation"/>
+                                </tree>
+                            </field>
+                        </page>
+
+                        <!-- Accès -->
+                        <page string="Accès" attrs="{'invisible': [('is_access','=',False)]}">
+                            <group>
+                                <field name="system_name" options="{'no_create': True}"/>
+                                <field name="access_user"/>
+                                <field name="access_password" password="True"
+                                       groups="hse_gisb.group_handover_si"/>
+                                <!-- <field name="access_url"/>
+                                <field name="legal_reference"/> -->
+                            </group>
+                        </page>
+
+                        <!-- Restitution -->
+                        <page string="Restitution" attrs="{'invisible': [('operation','!=','restitution')]}">
+                            <group>
+                                <field name="return_date" attrs="{'required': [('operation','=','restitution')]}"/>
+                                <field name="return_condition" attrs="{'required': [ ('category','=','restitution'),('category','=','naftal_card')],'invisible': [('category','!=','naftal_card')]}"/>
+                                <field name="return_condition_info" attrs="{'required': [ ('category','=','restitution'),('category','=','it_equipment')],'invisible': [('category','!=','it_equipment')]}"/>
+                                <field name="restitution_issue_detail"
+                                                        attrs="{'invisible': [('return_condition', '!=', 'damaged'), ('return_condition', '!=', 'other')]}"/>
+                                <field name="return_reason" attrs="{'required': [('operation','=','restitution'),('category','!=','it_equipment')],'invisible': [('operation','=','restitution'),('category','=','it_equipment')]}" options="{'no_create': True}"/>
+                                <field name="reserves_note"
+                                       attrs="{'invisible': [('return_condition','!=','reserves')]}"/>
+                            </group>
+                        </page>
+
+                        <!-- Signatures -->
+                        <page string="Signatures">
+                            <group>
+                                <group>
+                                    <field name="sign_beneficiary" widget="signature" string="Bénéficiaire (Lu et approuvé)"/>
+                                    <field name="sign_manager" widget="signature" string="Responsable hiérarchique"/>
+                                </group>
+                                <group>
+                                    <field name="sign_si" widget="signature" string="Service Informatique"
+                                           attrs="{'invisible': [('is_access','=',False)]}"/>
+                                    <field name="sign_gerant" widget="signature" string="Gérant"/>
+                                </group>
+                            </group>
+                            <!-- Insérer dans la page "Signatures" (par ex. après les champs de signature) -->
+                            <group>
+                                <field name="doc_handover" filename="doc_handover_name" widget="binary" string="Document de décharge"/>
+                                <field name="doc_restitution" filename="doc_restitution_name" widget="binary" string="Document de restitution"/>
+                            </group>
+                        </page>
+
+                        <page string="Observations">
+                            <field name="note" placeholder="Observations éventuelles..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- ============ ACTION ============ -->
+    <record id="action_gisb_handover" model="ir.actions.act_window">
+        <field name="name">Décharges &amp; Restitutions</field>
+        <field name="res_model">gisb.handover</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="gisb_handover_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Créer une décharge, une restitution ou une autorisation d'accès</p>
+        </field>
+    </record>
+    <!-- Tree -->
+    <record id="view_gisb_item_type_tree" model="ir.ui.view">
+        <field name="name">gisb.item.type.tree</field>
+        <field name="model">gisb.item.type</field>
+        <field name="arch" type="xml">
+        <tree>
+            <field name="code"/>
+            <field name="name"/>
+            <field name="description"/>
+        </tree>
+        </field>
+    </record>
+
+    <!-- Form -->
+    <record id="view_gisb_item_type_form" model="ir.ui.view">
+        <field name="name">gisb.item.type.form</field>
+        <field name="model">gisb.item.type</field>
+        <field name="arch" type="xml">
+        <form>
+            <group>
+            <field name="code"/>
+            <field name="name"/>
+            <field name="description"/>
+            </group>
+        </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_gisb_item_type" model="ir.actions.act_window">
+        <field name="name">Types de matériel</field>
+        <field name="res_model">gisb.item.type</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+        <p class="oe_view_nocontent_create">Créer un type de matériel</p>
+        </field>
+    </record>
+    <!-- Tree view -->
+    <record id="view_gisb_access_tree" model="ir.ui.view">
+        <field name="name">gisb.access.tree</field>
+        <field name="model">gisb.access</field>
+        <field name="arch" type="xml">
+        <tree string="Systèmes / Types d'accès">
+            <field name="code"/>
+            <field name="name"/>
+        </tree>
+        </field>
+    </record>
+
+    <!-- Form view -->
+    <record id="view_gisb_access_form" model="ir.ui.view">
+        <field name="name">gisb.access.form</field>
+        <field name="model">gisb.access</field>
+        <field name="arch" type="xml">
+        <form string="Système / Type d'accès">
+            <sheet>
+            <group>
+                <field name="code"/>
+                <field name="name"/>
+            </group>
+            </sheet>
+        </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_gisb_access" model="ir.actions.act_window">
+        <field name="name">Systèmes / Types d'accès</field>
+        <field name="res_model">gisb.access</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+        <p class="oe_view_nocontent_create">Créer un Système / Type d'accès</p>
+        </field>
+    </record>
+    <!-- Tree view -->
+    <record id="view_gisb_return_reason_tree" model="ir.ui.view">
+        <field name="name">gisb.return.reason.tree</field>
+        <field name="model">gisb.return.reason</field>
+        <field name="arch" type="xml">
+        <tree string="Motifs de restitution">
+            <field name="code"/>
+            <field name="name"/>
+        </tree>
+        </field>
+    </record>
+
+    <!-- Form view -->
+    <record id="view_gisb_return_reason_form" model="ir.ui.view">
+        <field name="name">gisb.return.reason.form</field>
+        <field name="model">gisb.return.reason</field>
+        <field name="arch" type="xml">
+        <form string="Motif de restitution">
+            <sheet>
+            <group>
+                <field name="code" placeholder="code_ex: departure"/>
+                <field name="name" placeholder="Libellé affiché"/>
+                <field name="description"/>
+            </group>
+            </sheet>
+        </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_gisb_return_reason" model="ir.actions.act_window">
+        <field name="name">Motifs de restitution</field>
+        <field name="res_model">gisb.return.reason</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+        <p class="oe_view_nocontent_create">Créer un motif de restitution</p>
+        </field>
+    </record>
+    <menuitem id="menu_hse_gisb_config_items" name="Configuration" parent="hse_gisb.menu_hr_endowment"/>
+
+    <menuitem id="menu_gisb_item_type" name="Types de matériel"
+            parent="menu_hse_gisb_config_items" action="action_gisb_item_type"/>
+    <menuitem id="menu_gisb_access_combined" name="Systèmes / Types"
+            parent="menu_hse_gisb_config_items" action="action_gisb_access"/>
+    <menuitem id="menu_gisb_return_reason_menu" name="Motifs de restitution"
+            parent="menu_hse_gisb_config_items" action="action_gisb_return_reason"/>
+</odoo>

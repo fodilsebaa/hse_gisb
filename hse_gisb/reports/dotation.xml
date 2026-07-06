@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <template id="report_hr_endowment_form">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="o">
+                    <t t-call="web.internal_layout">
+                        <div class="page">
+                            <div class="row">
+                                <div class="col-12">
+                                    <strong>Date :</strong>
+                                    <span
+                                        t-esc="datetime.datetime.today().date().strftime('%d/%m/%Y')" />
+                                    <br></br>
+                                    <strong>Structure : </strong>
+                                    <span t-field="o.department_ids.name" />
+
+
+                                </div>
+                            </div>
+                            <t t-set="date_logique"
+                                t-value="o.date_from or datetime.datetime.today().replace(month=1, day=3 , year=1900 )" />
+                            <t t-if="o.all_employee">
+                                <t t-set="employees"
+                                    t-value="env['endowment.form'].sudo().search([('department_id','=',o.department_ids.id),('date_creation' ,'>=',date_logique),('date_creation' ,'&lt;=',o.date_to),('type_dotation','=',o.type_dotation),('company_id' ,'=',o.company_id.id),('state' ,'=','done'),('is_epi' ,'=',True)]).employee_id.ids" />
+                            </t>
+                            <t t-else="">
+                                <t t-set="employees"
+                                    t-value="env['endowment.form'].sudo().search([('employee_id','in',o.employee_ids.ids),('department_id','=',o.department_ids.id),('date_creation' ,'>=',date_logique),('date_creation' ,'&lt;=',o.date_to),('type_dotation','=',o.type_dotation),('company_id' ,'=',o.company_id.id),('state' ,'=','done'),('is_epi' ,'=',True)]).employee_id.ids" />
+                                <!-- <t t-set="employees" t-value="o.employee_ids.ids" /> -->
+
+                            </t>
+
+                            <table class="table table-sm"
+                                style="margin-top : 60px;margin-bottom : 60px;">
+                                <thead style="font-size:12px;">
+                                    <tr>
+                                        <th
+                                            style="background:#DCDCDC;border:1px solid black;text-align:center;">
+                                            <strong>Nom et prénom</strong>
+                                        </th>
+                                        <th
+                                            style="background:#DCDCDC;border:1px solid black;text-align:center;">
+                                            <strong>Tenue de travail</strong>
+                                        </th>
+                                        <th
+                                            style="background:#DCDCDC;border:1px solid black;text-align:center;">
+                                            <strong>Chaussure</strong>
+                                        </th>
+                                        <th
+                                            style="background:#DCDCDC;border:1px solid black;text-align:center;">
+                                            <strong>Gants</strong>
+                                        </th>
+                                        <th
+                                            style="background:#DCDCDC;border:1px solid black;text-align:center;">
+                                            <strong>Casque</strong>
+                                        </th>
+                                        <th
+                                            style="background:#DCDCDC;border:1px solid black;text-align:center;">
+                                            <strong>Autre Outillage</strong>
+                                        </th>
+                                        <th
+                                            style="background:#DCDCDC;border:1px solid black;text-align:center;">
+                                            <strong>Emargement</strong>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody style="font-size:12px;">
+                         
+                                        <t t-foreach="employees" t-as="emp">
+                                            <t t-set="demandes"
+                                                t-value="env['endowment.form'].search([('employee_id','=',emp),('date_creation' ,'>=',date_logique),('date_creation' ,'&lt;=',o.date_to),('type_dotation','=',o.type_dotation),('company_id' ,'=',o.company_id.id),('state' ,'=','done'),('is_epi' ,'=',True)])" />
+                                            <t t-set="employee"
+                                                t-value="env['hr.employee'].sudo().search([('id','=',emp)])" />
+                                            <t t-set="size" t-value="len(demandes)" />
+
+                                            <tr>
+
+                                                <td t-att-rowspan="size+1"
+                                                    style="text-align:center;border:1px solid black;">
+                                                    <span t-esc="employee.name" />
+                                                </td>
+
+                                                <t t-foreach="demandes" t-as="demande">
+                                                    <t t-set="tenue" t-value="' '" />
+                                                    <t t-set="chaussure" t-value="' '" />
+                                                    <t t-set="gants" t-value="' '" />
+                                                    <t t-set="casque" t-value="' '" />
+                                                    <t t-set="autre" t-value="' '" />
+                                                    <t t-foreach="demande.line_ids" t-as="line">
+                                                        <t t-set="is_autre" t-value="True" />
+                                                        <t
+                                                            t-if="'tenue'.lower() in str(line.product_id.display_name).lower()">
+                                                            <t t-set="tenue"
+                                                                t-value="str(tenue)+'\n -'+str(line.product_id.display_name).split(']')[1]" />
+                                                            <t t-set="is_autre" t-value="False" />
+                                                        </t>
+
+                                                        <t
+                                                            t-if="'chaussure'.lower() in str(line.product_id.display_name).lower()">
+                                                            <t t-set="chaussure"
+                                                                t-value="str(chaussure)+'\n -'+str(line.product_id.display_name).split(']')[1]" />
+                                                            <t t-set="is_autre" t-value="False" />
+                                                        </t>
+
+                                                        <t
+                                                            t-if="'Gant'.lower() in str(line.product_id.display_name).lower()">
+                                                            <t t-set="gants"
+                                                                t-value="str(gants)+'\n -'+str(line.product_id.display_name).split(']')[1]" />
+                                                            <t t-set="is_autre" t-value="False" />
+                                                        </t>
+
+                                                        <t
+                                                            t-if="'casque'.lower() in str(line.product_id.display_name).lower()">
+                                                            <t t-set="casque"
+                                                                t-value="str(casque)+'\n -'+str(line.product_id.display_name).split(']')[1]" />
+                                                            <t t-set="is_autre" t-value="False" />
+                                                        </t>
+
+                                                        <t t-if="is_autre">
+                                                            <t t-set="autre"
+                                                                t-value="str(autre)+'\n -'+str(line.product_id.display_name).split(']')[1]" />
+
+                                                        </t>
+
+                                                    </t>
+
+                                                    <tr>
+                                                        <td
+                                                            style="text-align:center;border:1px solid black;white-space: nowrap;">
+                                                            <t t-foreach="tenue.split('-')" t-as="t">
+                                                                <span t-esc="t" />
+                                                                <br></br>
+                                                            </t>
+
+                                                        </td>
+                                                        <td
+                                                            style="text-align:center;border:1px solid black;white-space: nowrap;">
+                                                            <t t-foreach="chaussure.split('-')"
+                                                                t-as="ch">
+                                                                <span t-esc="ch" />
+                                                                <br></br>
+                                                            </t>
+
+                                                        </td>
+                                                        <td
+                                                            style="text-align:center;border:1px solid black;white-space: nowrap;">
+                                                            <t t-foreach="gants.split('-')" t-as="g">
+                                                                <span t-esc="g" />
+                                                                <br></br>
+                                                            </t>
+
+                                                        </td>
+                                                        <td
+                                                            style="text-align:center;border:1px solid black;white-space: nowrap;">
+                                                            <t t-foreach="casque.split('-')"
+                                                                t-as="c">
+                                                                <span t-esc="c" />
+                                                                <br></br>
+                                                            </t>
+
+                                                        </td>
+                                                        <td
+                                                            style="text-align:center;border:1px solid black;;white-space: nowrap;">
+                                                            <t t-foreach="autre.split('-')"
+                                                                t-as="a">
+                                                                <span t-esc="a" />
+                                                                <br></br>
+                                                            </t>
+
+                                                        </td>
+                                                        <td
+                                                            style="text-align:center;border:1px solid black;white-space: nowrap;">
+
+                                                        </td>
+                                                    </tr>
+
+                                                </t>
+                                            </tr>
+
+
+                                        </t>
+                                    
+                                  
+
+                                </tbody>
+                            </table>
+                            <div class="row">
+                                <div class="col-6">
+                                    <strong style="float:left;margin-left:70px;">DRH</strong>
+                                </div>
+                                <div class="col-6">
+                                    <strong style="float:right;margin-right:70px;">HSE</strong>
+                                </div>
+                            </div>
+
+
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+
+        <report
+            id="hr_endowment_form_report"
+            model="hr.endowmen.wizard"
+            string="Demande d’EPI"
+            print_report_name="'Demandes d’EPI (%s)' % (time.strftime('%d/%m/%Y'))"
+            report_type="qweb-pdf"
+            name="hse_gisb.report_hr_endowment_form"
+            file="hse_gisb.report_hr_endowment_form"
+            menu="False" />
+
+    </data>
+</odoo>

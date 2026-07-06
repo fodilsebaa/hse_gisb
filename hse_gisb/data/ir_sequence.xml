@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <record id="seq_handover_it" model="ir.sequence">
+            <field name="name">Décharge matériel informatique</field>
+            <field name="code">gisb.handover.it</field>
+            <field name="prefix">DECH/INFO/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="number_increment">1</field>
+            <field name="use_date_range" eval="True"/>
+        </record>
+
+        <record id="seq_handover_naftal" model="ir.sequence">
+            <field name="name">Décharge carte NAFTAL</field>
+            <field name="code">gisb.handover.naftal</field>
+            <field name="prefix">DECH/NAFTAL/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="number_increment">1</field>
+            <field name="use_date_range" eval="True"/>
+        </record>
+
+        <record id="seq_handover_vehicle" model="ir.sequence">
+            <field name="name">Décharge véhicule</field>
+            <field name="code">gisb.handover.vehicle</field>
+            <field name="prefix">DECH/VEH/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="number_increment">1</field>
+            <field name="use_date_range" eval="True"/>
+        </record>
+
+        <record id="seq_handover_access" model="ir.sequence">
+            <field name="name">Autorisation d'accès</field>
+            <field name="code">gisb.handover.access</field>
+            <field name="prefix">AUTO/SI/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="number_increment">1</field>
+            <field name="use_date_range" eval="True"/>
+        </record>
+
+    </data>
+</odoo>

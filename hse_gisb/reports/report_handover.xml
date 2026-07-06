@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <report
+        id="action_report_gisb_handover"
+        model="gisb.handover"
+        string="Décharge / Restitution"
+        report_type="qweb-pdf"
+        name="hse_gisb.report_gisb_handover_document"
+        file="hse_gisb.report_gisb_handover_document"
+        print_report_name="(object.name or 'Decharge').replace('/','_')"
+    />
+</odoo>

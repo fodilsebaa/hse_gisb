@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <!-- Opérations -->
+        <record id="op_remise" model="gisb.operation">
+            <field name="name">Décharge (remise)</field>
+            <field name="code">remise</field>
+        </record>
+        <record id="op_restitution" model="gisb.operation">
+            <field name="name">Restitution</field>
+            <field name="code">restitution</field>
+        </record>
+        <record id="op_autorisation" model="gisb.operation">
+            <field name="name">Autorisation d'accès</field>
+            <field name="code">autorisation</field>
+        </record>
+
+        <!-- Catégories -->
+        <record id="cat_it_equipment" model="gisb.category">
+            <field name="name">Matériel informatique et puce</field>
+            <field name="code">it_equipment</field>
+            <field name="sequence_code">gisb.handover.it</field>
+        </record>
+        <record id="cat_naftal_card" model="gisb.category">
+            <field name="name">Carte NAFTAL</field>
+            <field name="code">naftal_card</field>
+            <field name="sequence_code">gisb.handover.naftal</field>
+        </record>
+        <record id="cat_vehicle" model="gisb.category">
+            <field name="name">Véhicule</field>
+            <field name="code">vehicle</field>
+            <field name="sequence_code">gisb.handover.vehicle</field>
+        </record>
+        <record id="cat_gps_access" model="gisb.category">
+            <field name="name">Accès GPS</field>
+            <field name="code">gps_access</field>
+            <field name="sequence_code">gisb.handover.access</field>
+        </record>
+        <record id="cat_digital_access" model="gisb.category">
+            <field name="name">Accès systèmes numériques</field>
+            <field name="code">digital_access</field>
+            <field name="sequence_code">gisb.handover.access</field>
+        </record>
+
+        <record id="item_type_laptop" model="gisb.item.type">
+            <field name="code">laptop</field>
+            <field name="name">Ordinateur portable</field>
+        </record>
+        <record id="item_type_mobile" model="gisb.item.type">
+            <field name="code">mobile</field>
+            <field name="name">Téléphone mobile</field>
+        </record>
+        <record id="item_type_sim" model="gisb.item.type">
+            <field name="code">sim</field>
+            <field name="name">Carte SIM</field>
+        </record>
+        <record id="item_type_hdd" model="gisb.item.type">
+            <field name="code">hdd</field>
+            <field name="name">Disque dur externe</field>
+        </record>
+        <record id="item_type_other" model="gisb.item.type">
+            <field name="code">other</field>
+            <field name="name">Autre (préciser)</field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="paperformat_carte_naftal" model="report.paperformat">
+        <field name="name">Format Carte Naftal (Marges Réduites)</field>
+        <field name="default" eval="False"/>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">45</field> 
+        <field name="margin_bottom">5</field>
+        <field name="margin_left">10</field>
+        <field name="margin_right">10</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">35</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <template id="internal_layout_sq">
+        <t t-if="not o and docs" t-set="o" t-value="docs[0]" />
+        <t t-if="not o" t-set="o" t-value="doc" />
+        
+        <t t-if="not company">
+            <t t-if="company_id">
+                <t t-set="company" t-value="company_id" />
+            </t>
+            <t t-elif="o and 'company_id' in o">
+                <t t-set="company" t-value="o.company_id.sudo()" />
+            </t>
+            <t t-else="">
+                <t t-set="company" t-value="res_company" />
+            </t>
+        </t>
+        <t t-set="line" t-value="request.env['report.reference'].search([('company_id', '=', company.id),('report_name', '=', xmlid)], limit=1)"/>
+        
+        <div class="header">
+            <div class="row" style="border: 1px solid black; display: flex; align-items: stretch;">
+                <div style="border-right:1px solid black; padding:20px; width:30%; display: flex; align-items: center; justify-content: center;">
+                    <img t-if="company.logo" t-att-src="image_data_uri(company.logo)" style="width:180px;" alt="Logo" />
+                </div>
+
+                <div style="width:45%;justify-content: center;padding-top:45px">
+                    <h2 style="text-align: center; font-weight: bold; color: black; margin: 0; font-size: 25px;">
+                        <t t-if="o and 'operation' in o and o.operation == 'remise'">
+                            DÉCHARGE
+                        </t>
+                        <t t-elif="o and 'operation' in o and o.operation == 'restitution'">
+                            RESTITUTION
+                        </t>
+                        <t t-elif="o and 'operation' in o and o.operation == 'autorisation'">
+                            AUTORISATION
+                        </t>
+                    </h2>
+                </div>
+
+                   <div style="border-left: 1px solid black; width: 25%; display: flex; flex-direction: column; justify-content: space-between;">
+    <div>
+        <div class="row" style="border-bottom: 1px solid black; font-size: 16px; padding: 10px; margin: 0;">
+            <div class="col-12">
+                <strong>Réf : </strong>
+                <strong t-esc="line.name"/>
+            </div>
+        </div>
+
+        <div class="row" style="border-bottom: 1px solid black; font-size: 16px; padding: 10px; margin: 0;">
+            <div class="col-12">
+                <strong>Version : </strong>
+                <strong t-esc="line.ref_version"/>
+            </div>
+        </div>
+    </div>
+
+    <div class="row" style="font-size: 16px; padding: 10px; margin: 0;">
+        <div class="col-12">
+            <strong>Page : </strong>
+            <strong class="page"/> / <strong class="topage"/>
+        </div>
+    </div>
+</div>
+                    </div>
+        </div>
+
+        <div class="article">
+            <t t-raw="0" />
+        </div>
+
+        <div t-if="line and line.show_footer" class="footer">
+            <div class="text-center" style="border-top: 1px solid black; font-size:12px; margin-top:4px;">
+                <div>
+                    <span class="fa fa-map-marker" style="margin-right:4px;"/> <span t-field="company.street"/>, <span t-field="company.commune_id.name"/> <span t-field="company.state_id.name"/> <span t-field="company.zip"/>, <span t-field="company.country_id.name"/>.
+                </div>
+                <div>
+                    <ul class="list-inline mb4">
+                        <li t-if="company.phone" class="list-inline-item d-inline">
+                            <span class="fa fa-phone" style="margin-right:4px;"/> <span class="o_force_ltr" t-field="company.phone"/>
+                        </li>
+                        <li t-if="company.fax" class="list-inline-item d-inline">
+                            <span class="fa fa-phone" style="margin-right:4px;"/> <span class="o_force_ltr" t-field="company.fax"/>
+                        </li>
+                        <li t-if="company.email" class="list-inline-item d-inline">
+                            <span class="fa fa-envelope-o" style="margin-right:4px;"/> <span t-field="company.email"/>
+                        </li>
+                        <li t-if="company.website" class="list-inline-item d-inline">
+                            <span class="fa fa-globe" style="margin-right:4px;"/> <span t-esc="company.website[7:]"/>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </template>
+</odoo>

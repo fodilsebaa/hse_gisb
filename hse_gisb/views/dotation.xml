@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Endowment Form -->
+    <!-- Tree view  -->
+    <record id="endowment_form_tree_view" model="ir.ui.view">
+        <field name="name">endowment.form.tree.view</field>
+        <field name="model">endowment.form</field>
+        <field name="arch" type="xml">
+            <tree string="Bon de dotation" decoration-muted=" state== 'canceled'" decoration-success="state == 'done'">
+                <field name="name" />
+                <field name="employee_id" />
+                <field name="job_id" />
+                <field name="work_location" />
+                <field name="date_creation" />
+                <field name="company_id" />
+                <field name="state" />
+            </tree>
+        </field>
+    </record>
+    <!-- Search view for "model" -->
+    <record id="view_dotation_search" model="ir.ui.view">
+        <field name="name">view.dotation.search</field>
+        <field name="model">endowment.form</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" />
+                <field name="employee_id" />
+                <field name="product_id" />
+
+            </search>
+
+        </field>
+    </record>
+    <!-- Form view -->
+    <record id="endowment_form_form_view" model="ir.ui.view">
+        <field name="name">endowment.form.form.view</field>
+        <field name="model">endowment.form</field>
+        <field name="arch" type="xml">
+            <form string="Demandes de dotations">
+
+                <header>
+                    <button name="verifier_disponibility" string="Vérifier disponibilité" type="object" class="oe_highlight" attrs="{'invisible': ['|',('state', 'not in', ['valide','waiting']),('all_dispo', '=', True)]}" />
+
+                    <button name="make_transfers_for_parts" type="object" string="Créer le(s) transfer(s)" confirm="Étes vous sûre de vouloir créer des transfers?" attrs="{'invisible': ['|',('state', 'in', ['draft','done','canceled']),('is_all_traite', '=', True)]}" />
+                    <button name="button_validate" string="Confirmer" type="object" class="oe_highlight" attrs="{'invisible': [('state', '!=', 'draft')]}" groups="hse_gisb.group_confirm_hr_endowment" />
+                        
+                    <button name="button_cancel" string="Annuler" type="object" class="oe_highlight" attrs="{'invisible': [('state', 'in', ['done','canceled'])]}" />
+                    <button name="button_draft" string="Remmettre en 'Brouillon'" type="object" class="oe_highlight" attrs="{'invisible': [('state', 'not in', ['canceled'])]}" />
+
+                    <field name="is_all_traite" readonly="1" invisible="1" />
+                    <field name="all_done" readonly="1" invisible="1" />
+                    <field name="all_dispo" readonly="1" invisible="1" />
+                    <field name="is_check" readonly="1" invisible="1" />
+                    <field name="is_epi" readonly="1" invisible="1" />
+                    <field name="state" widget="statusbar" readonly="1" />
+
+
+                </header>
+                <sheet>
+                    <div class="oe_title" attrs="{'invisible': [('name', '=', 'Nouveau')]}">
+                        <h1>
+                            <field name="name" class="oe_inline" readonly="1" />
+                        </h1>
+                    </div>
+
+                    <div class="oe_title">
+                        <label for="employee_id" />
+                        <h1>
+                            <field name="employee_id" class="oe_inline" required="1" options="{'no_create': True, 'no_quick_create': True, 'no_create_edit':True, 'no_open':True}" />
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <!-- <field name="serial_number" /> -->
+                            <field name="job_id" options="{'no_create': True, 'no_quick_create': True, 'no_create_edit':True, 'no_open':True}" />
+                            <field name="department_id" />
+                            <field name="work_location" />
+                        </group>
+                        <group>
+                            <field name="date_creation" />
+                            <field name="type_dotation" required="1" attrs="{'readonly': [('state', '!=', 'draft')]}" />
+                            <field name="company_id" readonly="1" />
+                        </group>
+                    </group>
+
+                    <field name="line_ids" attrs="{'readonly': [('state', '!=', 'draft')]}">
+                        <tree editable="bottom" decoration-danger="qte_dispo == 0" decoration-success="traite == True and is_done == False" decoration-muted="is_done == True or parent.state== 'canceled'">
+
+                            <field name="product_id" width="20%" readonly="0" force_save="1"/>
+
+                            <field name="quantite" width="10%" />
+                            <field name="qte_dispo" width="10%" readonly="1" force_save="1" />
+                            <field name="product_unit" width="10%" readonly="1" />
+                            <field name="location_id" width="20%" force_save="1" required="1"/>
+                            <field name="transfer_name" width="20%" readonly="1" />
+                            <field name="traite" width="10%" readonly="1" />
+                            <field name="is_done" invisible="1" />
+                        </tree>
+                    </field>
+
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+
+    <!-- Action window -->
+    <record id="endowment_form_act_window" model="ir.actions.act_window">
+        <field name="type">ir.actions.act_window</field>
+        <field name="name">Demandes  de dotations</field>
+        <field name="res_model">endowment.form</field>
+        <field name="view_mode">tree,form</field>
+        <!-- <field name="domain">[('is_epi','=',True)]</field>
+        <field name="context">{"default_is_epi": True}</field> -->
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">
+                Créer des Demandes  de dotations.
+            </p>
+        </field>
+    </record>
+    <!-- Action window  dotation-->
+    <!-- <record id="dotation_form_act_window" model="ir.actions.act_window">
+        <field name="type">ir.actions.act_window</field>
+        <field name="name">Demandes de dotations</field>
+        <field name="res_model">endowment.form</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('is_epi','=',False)]</field>
+        <field name="context">{"default_is_epi": False}</field>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">
+                Créer des Demandes de dotation.
+            </p>
+        </field>
+    </record> -->
+
+
+    <!-- Endowment config -->
+    <!-- Tree view -->
+    <record id="endowment_config_tree_view" model="ir.ui.view">
+        <field name="name">endowment.config.tree.view</field>
+        <field name="model">endowment.config</field>
+        <field name="arch" type="xml">
+            <tree string="Configuration de la dotation">
+                <field name="company_id" />
+                <field name="consom_src_location_ids" />
+
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form view -->
+    <record id="endowment_config_form_view" model="ir.ui.view">
+        <field name="name">endowment.config.form.view</field>
+        <field name="model">endowment.config</field>
+        <field name="arch" type="xml">
+            <form string="Configuration de la dotation">
+                <sheet>
+                    <group>
+                        <field name="company_id" />
+                    </group>
+                    <group string="Les emplacements">
+                        <group col="1">
+                            <field name="consom_src_location_ids" required="1" widget="many2many_tags" />
+
+                        </group>
+
+
+                    </group>
+                    <group string="Les opréations">
+                        <group col="1">
+                            <field name="picking_consom_op_id" required="1" />
+
+                        </group>
+
+                    </group>
+                    <group string="Catégories d'articles">
+                        <field name="categ_ids" required="1" widget="many2many_tags"/>
+
+                    </group>
+
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+    <!-- Action window -->
+    <record id="endowment_config_act_window" model="ir.actions.act_window">
+        <field name="type">ir.actions.act_window</field>
+        <field name="name">Modèle de dotation</field>
+        <field name="res_model">endowment.config</field>
+        <field name="view_mode">tree,form</field>
+
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">
+                Créer des modèle de dotation par société.
+            </p>
+        </field>
+    </record>
+
+
+    <!-- Menu  -->
+    <menuitem id="menu_hr_endowment" name="Dotations" sequence="5" />
+    <record id="menu_endowment_form" model="ir.ui.menu">
+        <field name="name">Demandes  de dotations</field>
+        <field name="sequence" eval="10" />
+        <field name="action" ref="endowment_form_act_window" />
+        <field name="parent_id" ref="hse_gisb.menu_hr_endowment" />
+        <field name="groups_id" eval="[(4,ref('hse_gisb.group_see_menu_hr_endowment'))]"/>
+    </record>
+
+
+    <record id="menu_endowment_config" model="ir.ui.menu">
+        <field name="name">Configuration de la dotation</field>
+        <field name="sequence" eval="15" />
+        <field name="action" ref="endowment_config_act_window" />
+        <field name="parent_id" ref="hse_gisb.menu_hr_endowment" />
+        <field name="groups_id" eval="[(4,ref('hse_gisb.group_confirm_hr_endowment'))]"/>
+    </record>
+
+</odoo>
