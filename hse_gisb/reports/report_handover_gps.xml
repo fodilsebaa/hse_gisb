@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Template du rapport d'autorisation d'accès GPS -->
+    <template id="report_gisb_handover_gps_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="hse_gisb.internal_layout_sq">
+                    <div class="page" style="font-size:13px; font-family: Arial, sans-serif;">
+
+                        <!-- En-tête avec numéro et date -->
+                        <div class="row">
+                            <div class="col-6">
+                                <strong>N° <span t-esc="o.name"/> /DG/GISB/2026</strong>
+                            </div>
+                            <div class="col-6 text-right">
+                                <span t-esc="o.place or 'Mesra, Mostaganem'"/>, le
+                                <span t-field="o.date_doc"/>
+                            </div>
+                        </div>
+
+                        <!-- Titre -->
+                        <h3 class="text-center mt16 mb16" style="text-decoration:underline;">
+                            ACCÈS GPS
+                        </h3>
+
+                        <!-- Paragraphe introductif -->
+                        <p>
+                            Je soussigné, <strong><t t-if='o.gerant_id'><t t-esc="o.gerant_id.name"/></t></strong>, agissant en qualité de
+                            <strong>Gérant</strong> de la société <strong><t t-esc="o.company_id.name"/></strong>,
+                            atteste par la présente autoriser :
+                        </p>
+
+                        <!-- Bénéficiaire -->
+                        <blockquote style="margin-left:20px; padding-left:10px; border-left:3px solid #333;">
+                            <strong>Mr/ Mme :</strong> <span t-field="o.employee_id.name"/><br/>
+                            <strong>Fonction :</strong> <span t-field="o.job_id.name"/><br/>
+                            <strong>Service / Département / Direction :</strong> <span t-field="o.department_id.name"/>
+                        </blockquote>
+
+                        <p>
+                            A accéder aux données de localisation et d'utilisation du système GPS installé sur l'ensemble des véhicules de la flotte automobile de l'entreprise.
+                        </p>
+
+                        <!-- Objet de l'accès -->
+                        <p><strong>Objet de l'accès :</strong></p>
+                        <ul>
+                            <li>Suivi des itinéraires professionnels ;</li>
+                            <li>Optimisation de la gestion de flotte ;</li>
+                            <li>Sécurité des conducteurs et des véhicules ;</li>
+                            <li>Contrôle des temps de trajet.</li>
+                        </ul>
+
+                        <!-- Un accès utilisateur (GPS) -->
+                        <p><strong>Un accès utilisateur (GPS) :</strong></p>
+                        <table class="table table-sm table-bordered" style="width:100%;">
+                            <thead>
+                                <tr>
+                                    <th style="width:33%;">Type d'accès au GPS</th>
+                                    <th style="width:33%;">Utilisateur</th>
+                                    <th style="width:34%;">Mot de passe</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="text-align:center; vertical-align:middle; height:50px;">
+                                        <span t-if="o.system_name and o.system_name.code == 'mobile'">✓</span>
+                                        <span t-if="o.system_name and o.system_name.code != 'mobile'"> </span>
+                                        Application mobile
+                                        <br/>
+                                        <span t-if="o.system_name and o.system_name.code == 'server'">✓</span>
+                                        <span t-if="o.system_name and o.system_name.code != 'server'"> </span>
+                                        Serveur
+                                    </td>
+                                    <td style="text-align:center; vertical-align:middle;">
+                                        <span t-field="o.access_user"/>
+                                    </td>
+                                    <td style="text-align:center; vertical-align:middle;">
+                                        <span t-if="o.access_password">•••••••••</span>
+                                        <span t-if="not o.access_password"> </span>
+                                        <span style="font-size:10px; color:#999; display:block;">
+                                            (confidentiel — non imprimé)
+                                        </span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <!-- Engagement du bénéficiaire -->
+                        <p class="mt16"><strong>Engagement du bénéficiaire :</strong></p>
+                        <p style="text-align:justify;">
+                            Je soussigné(e), <strong><span t-field="o.employee_id.name"/></strong>,
+                            m'engage formellement à :
+                        </p>
+                        <ul style="text-align:justify; font-size:11px; padding-right:15px;">
+                            <li>Utiliser les accès, données et informations exclusivement dans le cadre des missions professionnelles et des besoins du service ;</li>
+                            <li>Respecter strictement la confidentialité des informations, données, et documents consultés ou traités, quelle qu'en soit la nature ;</li>
+                            <li>Se conformer rigoureusement aux dispositions de la <strong>Loi n° 18-07 du 10 juin 2018</strong> relative à la protection des personnes physiques dans le traitement des données à caractère personnel ;</li>
+                            <li>Ne collecter, copier, utiliser, stocker, transmettre ou divulguer aucune donnée à caractère personnel ou information confidentielle à des tiers non autorisés ;</li>
+                            <li>Ne pas communiquer, partager, céder les identifiants, mots de passe ou tout autre moyen d'accès à des personnes non habilitées ;</li>
+                            <li>Verrouiller systématiquement ma session de travail dès que je quitte mon poste. N'utiliser que des terminaux sécurisés et autorisés par l'entreprise pour se connecter ;</li>
+                            <li>Ne configurer aucune règle de transfert automatique des emails professionnels vers une adresse électronique externe ou personnelle ;</li>
+                            <li>Assurer la protection, l'intégrité et la sécurité des données et systèmes d'information en appliquant les mesures de sécurité requises ;</li>
+                            <li>Ne pas modifier ou supprimer les paramètres des comptes sans autorisation préalable écrite (ou par email traçable) du Gérant ;</li>
+                            <li>Signaler immédiatement à la Direction Générale et au Service Informatique (SI) tout incident de sécurité, suspicion de compromission, tentative de piratage, perte d'accès ou divulgation non autorisée ;</li>
+                            <li>Respecter le secret professionnel, y compris après la fin de la relation de travail, quelle qu'en soit la cause (démission, licenciement, fin de contrat, retraite ou autre) ;</li>
+                            <li>Cesser toute utilisation et restituer ou permettre la révocation immédiate de tous les accès dès la fin de l'autorisation ou lors de la cessation de la relation de travail.</li>
+                        </ul>
+                        <p style="font-size:11px; font-style:italic;">
+                            Cette obligation de confidentialité demeure applicable pendant toute la durée de la relation de travail ainsi qu'après sa cessation, quelle qu'en soit la cause (démission, licenciement, départ à la retraite, fin de contrat ou autre).
+                        </p>
+                        <p style="font-size:11px; font-weight:bold; color:#c0392b;">
+                            Toute utilisation non conforme engage la responsabilité administrative, civile et même pénale du bénéficiaire conformément au règlement intérieur et procédures internes de l'entreprise et la législation algérienne en vigueur.
+                        </p>
+                        <br/>
+                        <br/>
+                        <!-- Signatures -->
+                        <table class="table table-bordered mt32" style="width:100%; text-align:center;">
+                            <thead>
+                                <tr>
+                                    <th style="width:25%;">Bénéficiaire</th>
+                                    <th style="width:25%;">Responsable Hiérarchique</th>
+                                    <th style="width:25%;">Service Informatique / SI</th>
+                                    <th style="width:25%;">Gérant</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="height:80px;">
+                                    <td style="vertical-align:bottom; padding-bottom:5px;">
+                                        <img t-if="o.sign_beneficiary" 
+                                             t-att-src="image_data_uri(o.sign_beneficiary)" 
+                                             style="max-height:70px; max-width:120px;"/>
+                                        <br/>
+                                        <span style="font-size:10px; color:#999;">Signature</span>
+                                    </td>
+                                    <td style="vertical-align:bottom; padding-bottom:5px;">
+                                        <img t-if="o.sign_manager" 
+                                             t-att-src="image_data_uri(o.sign_manager)" 
+                                             style="max-height:70px; max-width:120px;"/>
+                                        <br/>
+                                        <span style="font-size:10px; color:#999;">Signature</span>
+                                    </td>
+                                    <td style="vertical-align:bottom; padding-bottom:5px;">
+                                        <img t-if="o.sign_si" 
+                                             t-att-src="image_data_uri(o.sign_si)" 
+                                             style="max-height:70px; max-width:120px;"/>
+                                        <br/>
+                                        <span style="font-size:10px; color:#999;">Signature</span>
+                                    </td>
+                                    <td style="vertical-align:bottom; padding-bottom:5px;">
+                                        <img t-if="o.sign_gerant" 
+                                             t-att-src="image_data_uri(o.sign_gerant)" 
+                                             style="max-height:70px; max-width:120px;"/>
+                                        <br/>
+                                        <span style="font-size:10px; color:#999;">Signature</span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <!-- Dates en bas de page -->
+                        <div class="row mt16">
+                            <div class="col-3 text-center">
+                                <span style="font-size:10px;">Mesra, le <span t-field="o.date_doc"/></span>
+                            </div>
+                            <div class="col-3 text-center">
+                                <span style="font-size:10px;">Mesra, le <span t-field="o.date_doc"/></span>
+                            </div>
+                            <div class="col-3 text-center">
+                                <span style="font-size:10px;">Mesra, le <span t-field="o.date_doc"/></span>
+                            </div>
+                            <div class="col-3 text-center">
+                                <span style="font-size:10px;">Mesra, le <span t-field="o.date_doc"/></span>
+                            </div>
+                        </div>
+
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <!-- Action du rapport avec paperformat_id -->
+    <report
+        id="action_report_gisb_handover_gps"
+        model="gisb.handover"
+        string="Autorisation d'accès GPS"
+        report_type="qweb-pdf"
+        name="hse_gisb.report_gisb_handover_gps_document"
+        file="hse_gisb.report_gisb_handover_gps_document"
+        print_report_name="'Autorisation GPS - %s' % (object.name or '')"
+    />
+
+</odoo>

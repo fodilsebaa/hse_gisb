@@ -16,7 +16,9 @@
         #report
         'reports/dotation.xml',
         'reports/report_handover.xml',
-          #Ajouté par Berriah zakaria
+        'reports/report_handover_vehicle.xml',
+        'reports/report_handover_gps.xml',
+        #Ajouté par Berriah zakaria
         'reports/report_header.xml',
         'reports/raport_decharge.xml',
         #view

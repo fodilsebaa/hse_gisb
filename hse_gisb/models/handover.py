@@ -325,7 +325,7 @@ class GisbHandover(models.Model):
 
     @api.onchange('category_id')
     def _onchange_category(self):
-        """Pré-remplit la checklist et les accessoires pour un véhicule."""
+        """Pré-remplit la checklist et les accessoires pour un véhicule.""" 
         if self.category_id and self.category_id.code == 'vehicle' and not self.checklist_ids:
             points = ['Carrosserie', 'Pneumatiques', 'Éclairage', 'Niveau carburant',
                       'Intérieur véhicule', 'Documents administratifs', 'Accessoires obligatoires']

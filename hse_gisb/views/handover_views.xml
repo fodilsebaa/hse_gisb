@@ -69,6 +69,16 @@
                             states="to_sign,cancel"/>
                     <field name="state" widget="statusbar"
                            statusbar_visible="draft,to_sign,signed,returned"/>
+                    <button name="%(hse_gisb.action_report_gisb_handover_vehicle)d" 
+                        string="Imprimer restitution véhicule" 
+                        type="action" 
+                        class="btn-primary"
+                        attrs="{'invisible': ['|', ('category','!=','vehicle'), ('operation','!=','restitution')]}"/>
+                    <button name="%(hse_gisb.action_report_gisb_handover_gps)d" 
+                        string="Imprimer autorisation GPS" 
+                        type="action" 
+                        class="btn-primary"
+                        attrs="{'invisible': ['|', ('category','!=','gps_access'), ('operation','!=','autorisation')]}"/>
                 </header>
                 <sheet>
                     <div class="oe_button_box" name="button_box">

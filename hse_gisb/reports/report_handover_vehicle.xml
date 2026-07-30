@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Template du rapport de restitution de véhicule -->
+    <template id="report_gisb_handover_vehicle_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <!-- Appel de l'external layout existant -->
+                <t t-call="hse_gisb.internal_layout_sq">
+                    <div class="page" style="font-size:13px; font-family: Arial, sans-serif;">
+
+                        <!-- En-tête avec numéro et date -->
+                        <div class="row">
+                            <div class="col-6">
+                                <strong>N° <span t-esc="o.name"/>/service/exercice</strong>
+                            </div>
+                            <div class="col-6 text-right">
+                                <span t-esc="o.place or 'Mesra'"/>, le
+                                <span t-field="o.date_doc"/>
+                            </div>
+                        </div>
+
+                        <!-- Titre -->
+                        <h3 class="text-center mt16 mb16" style="text-decoration:underline;">
+                            VÉHICULE DE FONCTION / SERVICE
+                            <!-- <br/>
+                            <small style="font-weight:normal;">RESTITUTION</small> -->
+                        </h3>
+
+                        <!-- Paragraphe introductif -->
+                        <p>
+                            Je soussigné, <strong><t t-if='o.gerant_id'><t t-esc="o.gerant_id.name"/></t></strong>, agissant en qualité de
+                            <strong>Gérant</strong> de la société <strong><t t-esc="o.company_id.name"/></strong>,
+                            atteste par la présente avoir récupéré le véhicule décrit ci-après remis par :
+                        </p>
+
+                        <!-- Bénéficiaire -->
+                        <table class="table table-sm" style="width:100%; border:none;">
+                            <tr><td style="border:none; padding:4px 0;"><strong>Mr / Mme :</strong> <span t-field="o.employee_id.name"/></td></tr>
+                            <tr><td style="border:none; padding:4px 0;"><strong>Fonction :</strong> <span t-field="o.job_id.name"/></td></tr>
+                            <tr><td style="border:none; padding:4px 0;"><strong>Service / Département / Direction :</strong> <span t-field="o.department_id.name"/></td></tr>
+                        </table>
+
+                        <!-- Informations du véhicule restitué -->
+                        <p class="mt16"><strong>Informations du véhicule restitué :</strong></p>
+                        <table class="table table-sm table-bordered">
+                            <tr><th style="width:40%;">Marque</th><td><span t-field="o.vehicle_id.brand_id.name"/></td></tr>
+                            <tr><th>Modèle</th><td><span t-field="o.vehicle_model_id.name"/></td></tr>
+                            <tr><th>Type de véhicule</th><td><span t-field="o.vehicle_id.model_id.name"/></td></tr>
+                            <tr><th>Immatriculation</th><td><span t-field="o.license_plate"/></td></tr>
+                            <tr><th>Numéro de châssis (VIN)</th><td><span t-field="o.vin_sn"/></td></tr>
+                            <tr><th>Couleur</th><td><span t-field="o.vehicle_color"/></td></tr>
+                            <tr><th>Kilométrage à la remise</th><td><span t-field="o.odometer"/> km</td></tr>
+                            <tr><th>Date de restitution</th><td><span t-field="o.return_date"/></td></tr>
+                        </table>
+
+                        <!-- Accessoires et documents restitués -->
+                        <p class="mt16"><strong>Accessoires et documents restitués :</strong></p>
+                        <table class="table table-sm table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Désignation</th>
+                                    <th style="width:15%;">Oui / Non</th>
+                                    <th>Observations</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- On affiche les accessoires liés à la décharge (ou directement dans le modèle) -->
+                                <tr t-foreach="o.accessory_ids" t-as="acc">
+                                    <td><span t-field="acc.name"/></td>
+                                    <td class="text-center"><span t-if="acc.present">Oui</span><span t-if="not acc.present">Non</span></td>
+                                    <td><span t-field="acc.observation"/></td>
+                                </tr>
+                                <!-- Si aucun accessoire, on affiche une ligne vide -->
+                                <tr t-if="not o.accessory_ids">
+                                    <td colspan="3" class="text-center text-muted">Aucun accessoire enregistré</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <!-- État général du véhicule à la restitution -->
+                        <p class="mt16"><strong>État général du véhicule à la restitution :</strong></p>
+                        <table class="table table-sm table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Désignation</th>
+                                    <th style="width:15%;">Conforme (Oui/Non)</th>
+                                    <th>Observations</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="o.checklist_ids" t-as="chk">
+                                    <td><span t-field="chk.point"/></td>
+                                    <td class="text-center"><span t-if="chk.conform">Oui</span><span t-if="not chk.conform">Non</span></td>
+                                    <td><span t-field="chk.observation"/></td>
+                                </tr>
+                                <tr t-if="not o.checklist_ids">
+                                    <td colspan="3" class="text-center text-muted">Aucun point de contrôle renseigné</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <!-- Observations éventuelles -->
+                        <p class="mt16"><strong>Observations éventuelles :</strong></p>
+                        <p style="border:1px solid #ccc; padding:8px; min-height:40px;">
+                            <span t-field="o.note"/>
+                        </p>
+
+                        <!-- Déclaration du bénéficiaire -->
+                        <p class="mt16"><strong>Déclaration du bénéficiaire :</strong></p>
+                        <p>
+                            Je soussigné(e), <strong><span t-field="o.employee_id.name"/></strong>,
+                            déclare avoir restitué le véhicule, les documents et accessoires associés à la société dans l'état constaté ci-dessus.
+                        </p>
+
+                        <!-- Signatures -->
+                        <table class="table table-bordered mt32" style="width:100%; text-align:center;">
+                            <thead>
+                                <tr>
+                                    <th>Bénéficiaire<br/><small>« Lu et approuvé »</small></th>
+                                    <th>Responsable hiérarchique</th>
+                                    <th>Gérant</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="height:90px;">
+                                    <td>
+                                        <img t-if="o.sign_beneficiary" 
+                                             t-att-src="image_data_uri(o.sign_beneficiary)" 
+                                             style="max-height:80px; max-width:150px;"/>
+                                    </td>
+                                    <td>
+                                        <img t-if="o.sign_manager" 
+                                             t-att-src="image_data_uri(o.sign_manager)" 
+                                             style="max-height:80px; max-width:150px;"/>
+                                    </td>
+                                    <td>
+                                        <img t-if="o.sign_gerant" 
+                                             t-att-src="image_data_uri(o.sign_gerant)" 
+                                             style="max-height:80px; max-width:150px;"/>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <!-- Bas de page : dates -->
+                        <div class="row mt32">
+                            <div class="col-4 text-center">
+                                Mesra, le <span t-field="o.return_date or o.date_doc"/>
+                            </div>
+                            <div class="col-4 text-center">
+                                Mesra, le <span t-field="o.return_date or o.date_doc"/>
+                            </div>
+                            <div class="col-4 text-center">
+                                Mesra, le <span t-field="o.return_date or o.date_doc"/>
+                            </div>
+                        </div>
+
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <!-- Action du rapport -->
+    <report
+        id="action_report_gisb_handover_vehicle"
+        model="gisb.handover"
+        string="Restitution de véhicule"
+        report_type="qweb-pdf"
+        name="hse_gisb.report_gisb_handover_vehicle_document"
+        file="hse_gisb.report_gisb_handover_vehicle_document"
+        print_report_name="'Restitution Vehicule - %s' % (object.name or '')"
+    />
+
+</odoo>

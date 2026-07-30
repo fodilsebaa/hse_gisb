@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_gisb_hardware_handover_document">
+        <t t-call="web.html_container">
+            <t t-call="hse_gisb.internal_layout_sq">
+                <t t-foreach="docs" t-as="o">
+                    <div class="page" t-att-data-oe-model="o._name" t-att-data-oe-id="o.id" style="page-break-after: always; font-size: 16px;"> 
+                        
+                        <!-- Ligne Service / N° et Date (Alignement parfait sur la même ligne) -->
+                        <div class="row" style="font-size: 15px; margin-bottom: 25px; margin-top: 10px;">
+                            <div class="col-6 text-left">
+                                <strong>N° : </strong> <span t-field="o.name"/> / <span t-field="o.department_id.name"/>
+                            </div>
+                            <div class="col-6 text-right">
+                                <strong>Mesra, le : </strong> <span t-field="o.date_doc" t-options='{"widget": "date"}'/>
+                            </div>
+                        </div>
+
+                        <!-- Titre spécifique au matériel informatique -->
+                        <div class="row mb-4">
+                            <div class="col-12 text-center">
+                                <h3 style="font-weight: bold; color: red; margin: 0; font-size: 26px; text-decoration: underline;">
+                                    Matériel Informatique &amp; Puce Téléphonique
+                                </h3>
+                            </div>
+                        </div>s
+                        
+                        <!-- Corps du texte de décharge -->
+                        <div style="margin-top: 20px;">   
+                            <p style="font-size: 17px; line-height: 1.8; text-align: justify;">
+                                Je soussigné, <strong><span t-field="o.company_id.manager_name_fr"/></strong>, agissant en qualité de
+                                <strong>Gérant</strong> de la société <strong>SARL GROUPE INDUSTRIEL SIDI BENDEHIBA</strong>,
+                                atteste par la présente avoir remis le matériel listé ci-après au profit de :
+                            </p>
+                        </div>
+                        
+                        <!-- Bloc Bénéficiaire -->
+                        <table class="table table-sm" style="margin-bottom: 25px;">
+                            <tr><td style="border:none; padding: 4px 0;"><strong>Mr / Mme :</strong> <span t-field="o.employee_id.name"/></td></tr>
+                            <tr><td style="border:none; padding: 4px 0;"><strong>Fonction :</strong> <span t-field="o.job_id.name"/></td></tr>
+                            <tr><td style="border:none; padding: 4px 0;"><strong>Service / Département / Direction :</strong> <span t-field="o.department_id.name"/></td></tr>
+                        </table>
+                          
+                        <p style="text-decoration: underline; font-weight: bold; margin-bottom: 10px;">
+                            Liste du matériel remis :
+                        </p>
+
+                        <!-- Tableau de répartition du matériel informatique -->
+                        <table class="table table-sm table-bordered" style="border: 1px solid black;">
+                            <thead>
+                                <tr style="background-color: #f2f2f2;">
+                                    <th class="text-center align-middle" style="border: 1px solid black; width: 22%;">Type de matériel</th>
+                                    <th class="text-center align-middle" style="border: 1px solid black; width: 20%;">Marque / opérateur</th>
+                                    <th class="text-center align-middle" style="border: 1px solid black; width: 15%;">Modèle</th>
+                                    <th class="text-center align-middle" style="border: 1px solid black; width: 15%;">Numéro</th>
+                                    <th class="text-center align-middle" style="border: 1px solid black; width: 13%;">Accessoire</th>
+                                    <th class="text-center align-middle" style="border: 1px solid black; width: 15%;">Observation</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Ligne Ordinateur Portable -->
+                                <tr>
+                                    <td style="border: 1px solid black; font-weight: bold; padding: 5px;">Ordinateur portable</td>
+                                    <td style="border: 1px solid black; padding: 5px;"><span t-field="o.laptop_brand"/></td>
+                                    <td style="border: 1px solid black; padding: 5px;"><span t-field="o.laptop_model"/></td>
+                                    <td style="border: 1px solid black; padding: 5px;"><span t-field="o.laptop_serial"/></td>
+                                    <td style="border: 1px solid black; padding: 5px;"><span t-field="o.laptop_accessories"/></td>
+                                    <td style="border: 1px solid black; padding: 5px;"><span t-field="o.laptop_observation"/></td>
+                                </tr>
+                                <!-- Ligne Téléphone Mobile -->
+                                <tr>
+                                    <td style="border: 1px solid black; font-weight: bold; padding: 5px;">Téléphone mobile</td>
+                                    <td style="border: 1px solid black; padding: 5px;"><span t-field="o.mobile_brand"/></td>
+                                    <td style="border: 1px solid black; padding: 5px;"><span t-field="o.mobile_model"/></td>
+                                    <td style="border: 1px solid black; padding: 5px;"><span t-field="o.mobile_serial"/></td>
+                                    <td style="border: 1px solid black; padding: 5px;"><span t-field="o.mobile_accessories"/></td>
+                                    <td style="border: 1px solid black; padding: 5px;"><span t-field="o.mobile_observation"/></td>
+                                </tr>
+                                <!-- Ligne Carte SIM -->
+                                <tr>
+                                    <td style="border: 1px solid black; font-weight: bold; padding: 5px;">Carte SIM</td>
+                                    <td style="border: 1px solid black; padding: 5px;"><span t-field="o.sim_operator"/></td>
+                                    <td style="border: 1px solid black; padding: 5px;"> - </td>
+                                    <td style="border: 1px solid black; padding: 5px;"><span t-field="o.sim_number"/></td>
+                                    <td style="border: 1px solid black; padding: 5px;"> - </td>
+                                    <td style="border: 1px solid black; padding: 5px;"><span t-field="o.sim_observation"/></td>
+                                </tr>
+                                <!-- Ligne Disque dur externe -->
+                                <tr>
+                                    <td style="border: 1px solid black; font-weight: bold; padding: 5px;">Disque dur externe</td>
+                                    <td style="border: 1px solid black; padding: 5px;"><span t-field="o.hdd_brand"/></td>
+                                    <td style="border: 1px solid black; padding: 5px;"><span t-field="o.hdd_model"/></td>
+                                    <td style="border: 1px solid black; padding: 5px;"><span t-field="o.hdd_serial"/></td>
+                                    <td style="border: 1px solid black; padding: 5px;"> - </td>
+                                    <td style="border: 1px solid black; padding: 5px;"><span t-field="o.hdd_observation"/></td>
+                                </tr>
+                                <!-- Ligne Autre -->
+                                <tr>
+                                    <td style="border: 1px solid black; font-weight: bold; padding: 5px;">Autre (<span style="color: red;">préciser</span>)</td>
+                                    <td style="border: 1px solid black; padding: 5px;"><span t-field="o.other_brand"/></td>
+                                    <td style="border: 1px solid black; padding: 5px;"><span t-field="o.other_model"/></td>
+                                    <td style="border: 1px solid black; padding: 5px;"><span t-field="o.other_serial"/></td>
+                                    <td style="border: 1px solid black; padding: 5px;"><span t-field="o.other_accessories"/></td>
+                                    <td style="border: 1px solid black; padding: 5px;"><span t-field="o.other_observation"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        
+                        <!-- Engagements spécifiques au matériel -->
+                        <p style="text-decoration: underline; font-weight: bold; margin-top: 25px; margin-bottom: 5px;">
+                            Engagement du bénéficiaire :
+                        </p>
+                        <div>
+                            <p style="margin-bottom: 5px;">Je soussigné(e), <strong><span t-field="o.employee_id.name"/></strong></p>
+                            <p style="text-align: justify; margin-bottom: 10px;">
+                                Reconnais avoir reçu le matériel listé dans la présente décharge, en bon état, complet et fonctionnel, et m'engage à :
+                            </p>
+                        </div>
+
+                        <ol style="margin-left: 20px; margin-right: 10px; line-height: 1.4; text-align: justify;">
+                            <li style="padding-bottom: 5px;">Utiliser le matériel uniquement pour les besoins professionnels de la société ;</li>
+                            <li style="padding-bottom: 5px;">Garder ce matériel en bon état, à en assurer la sécurité (mot de passe, code PIN, protection contre le vol ou la casse) ;</li>
+                            <li style="padding-bottom: 5px;">Assumer la responsabilité financière et administrative en cas de perte, vol, utilisation frauduleuse ou dégradation du matériel résultant de ma négligence ou d'un usage inapproprié ou non autorisé, et signaler immédiatement tout incident de cette nature à mon responsable hiérarchique ;</li>
+                            <li style="padding-bottom: 5px;">Respecter les dispositions internes (informatique, téléphonie, maintenance, sécurité...etc.) et à restituer tout le matériel et accessoires à la fin de mon contrat de travail ou sur simple demande de l'entreprise.</li>
+                        </ol>
+                        
+                        <!-- Section Émargements / Signatures -->
+                        <div style="margin-top: 40px;">
+                            <table style="width: 100%; text-align: center; border: none;">
+                                <thead>
+                                    <tr>
+                                        <th style="border: none; padding: 8px; font-size: 16px; width: 33%;"><strong><span t-field="o.employee_id.name"/></strong><br/>« Lu et approuvé »</th>
+                                        <th style="border: none; padding: 8px; font-size: 16px; width: 34%;"><strong><span t-field="o.manager_id.name"/></strong></th>
+                                        <th style="border: none; padding: 8px; font-size: 16px; width: 33%;">Gérant</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr style="height: 80px;">
+                                        <td style="border: none;"><img t-if="o.sign_beneficiary" t-att-src="image_data_uri(o.sign_beneficiary)" style="max-height: 75px;"/></td>
+                                        <td style="border: none;"><img t-if="o.sign_manager" t-att-src="image_data_uri(o.sign_manager)" style="max-height: 75px;"/></td>
+                                        <td style="border: none;">
+                                            <img t-if="o.is_access and o.sign_si" t-att-src="image_data_uri(o.sign_si)" style="max-height: 75px; margin-right: 10px;"/>
+                                            <img t-if="o.sign_gerant" t-att-src="image_data_uri(o.sign_gerant)" style="max-height: 75px;"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="border: none; text-align: center; padding-top: 5px; font-size: 14px;">Date : ____ / ____ / ______</td>
+                                        <td style="border: none; text-align: center; padding-top: 5px; font-size: 14px;">Date : ____ / ____ / ______</td>
+                                        <td style="border: none; text-align: center; padding-top: 5px; font-size: 14px;">Date : ____ / ____ / ______</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+        
+    <!-- Action de déclenchement du rapport matériel informatique -->
+    <record id="action_report_gisb_hardware_handover" model="ir.actions.report">
+        <field name="name">Décharge Matériel Informatique</field>
+        <field name="model">gisb.handover</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">hse_gisb.report_gisb_hardware_handover_document</field>
+        <field name="report_file">hse_gisb.report_gisb_hardware_handover_document</field>
+        <field name="print_report_name">'Decharge_Materiel_%s' % (object.name)</field>
+        <field name="binding_model_id" ref="model_gisb_handover"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="hse_gisb.paperformat_carte_naftal"/>
+    </record>
+</odoo>
